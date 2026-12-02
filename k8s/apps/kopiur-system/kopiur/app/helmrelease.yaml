@@ -7,9 +7,12 @@ metadata:
   namespace: kopiur-system
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: kopiur
+    spec:
+      url: oci://ghcr.io/home-operations/charts/kopiur
+      ref:
+        tag: 0.11.2
   install:
     crds: CreateReplace
     remediation:

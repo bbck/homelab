@@ -7,9 +7,12 @@ metadata:
   namespace: monitoring
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: alloy
+    spec:
+      url: oci://ghcr.io/home-operations/charts-mirror/alloy
+      ref:
+        tag: 1.16.0
   install:
     crds: CreateReplace
     remediation:

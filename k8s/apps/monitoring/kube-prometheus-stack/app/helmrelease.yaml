@@ -7,9 +7,12 @@ metadata:
   namespace: monitoring
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: kube-prometheus-stack
+    spec:
+      url: oci://ghcr.io/prometheus-community/charts/kube-prometheus-stack
+      ref:
+        tag: 93.3.0
   install:
     crds: CreateReplace
     remediation:

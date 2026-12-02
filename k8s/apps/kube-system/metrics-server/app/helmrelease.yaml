@@ -7,9 +7,12 @@ metadata:
   namespace: kube-system
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: metrics-server
+    spec:
+      url: oci://ghcr.io/home-operations/charts-mirror/metrics-server
+      ref:
+        tag: 3.14.0
   install:
     crds: CreateReplace
     remediation:
