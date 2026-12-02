@@ -6,9 +6,12 @@ metadata:
   name: tofu-controller
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: tofu-controller
+    spec:
+      url: oci://ghcr.io/flux-iac/charts/tofu-controller
+      ref:
+        tag: 0.17.0
   install:
     crds: CreateReplace
     remediation:

@@ -6,9 +6,12 @@ metadata:
   name: envoy-gateway
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: envoy-gateway
+    spec:
+      url: oci://mirror.gcr.io/envoyproxy/gateway-helm
+      ref:
+        tag: v1.10.0
   install:
     crds: CreateReplace
     remediation:

@@ -6,9 +6,12 @@ metadata:
   name: tailscale
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: tailscale
+    spec:
+      url: oci://ghcr.io/home-operations/charts-mirror/tailscale-operator
+      ref:
+        tag: 1.104.7
   install:
     crds: CreateReplace
     remediation:

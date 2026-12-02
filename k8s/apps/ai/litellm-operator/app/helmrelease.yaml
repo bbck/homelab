@@ -7,9 +7,12 @@ metadata:
   namespace: ai
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: litellm-operator
+    spec:
+      url: oci://ghcr.io/home-operations/charts/litellm-operator
+      ref:
+        tag: 0.0.28
   install:
     crds: CreateReplace
     remediation:

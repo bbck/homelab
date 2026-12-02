@@ -7,9 +7,12 @@ metadata:
   namespace: kube-system
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: intel-device-plugins-gpu
+    spec:
+      url: oci://ghcr.io/intel/helm-charts/intel-device-plugins-gpu
+      ref:
+        tag: 0.37.1
   install:
     crds: CreateReplace
     remediation:

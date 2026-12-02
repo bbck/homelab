@@ -7,9 +7,12 @@ metadata:
   namespace: monitoring
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: grafana-operator
+    spec:
+      url: oci://ghcr.io/grafana/helm-charts/grafana-operator
+      ref:
+        tag: 5.26.0
   install:
     crds: CreateReplace
     remediation:

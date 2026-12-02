@@ -7,9 +7,12 @@ metadata:
   namespace: monitoring
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: loki
+    spec:
+      url: oci://ghcr.io/grafana/helm-charts/loki
+      ref:
+        tag: 7.7.0
   install:
     crds: CreateReplace
     remediation:
