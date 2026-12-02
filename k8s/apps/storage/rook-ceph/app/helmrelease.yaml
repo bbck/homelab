@@ -6,9 +6,12 @@ metadata:
   name: rook-ceph
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: rook-ceph
+    spec:
+      url: oci://ghcr.io/rook/rook-ceph
+      ref:
+        tag: 1.21.3
   install:
     crds: CreateReplace
     remediation:
