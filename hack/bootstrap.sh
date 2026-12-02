@@ -1,18 +1,7 @@
 #!/usr/bin/env bash
 #
-# Install the minimum a fresh cluster needs before Flux can take over:
-#
-#   prometheus-operator-crds  the ServiceMonitor CRD the charts below use
-#   cilium                    pod networking, nodes stay NotReady without it
-#   coredns                   cluster DNS, so Flux can resolve GitHub
-#   flux-operator             installs and upgrades Flux
-#   flux-instance             Flux itself, syncing k8s/flux from GitHub
-#
-# Each chart, version and set of values is read from the app's own
-# OCIRepository and HelmRelease, so nothing here needs updating when they
-# change. Flux adopts the Helm releases on its first reconcile. Safe to re-run.
-#
-# Usage: hack/bootstrap.sh
+# Install the releases a fresh cluster needs before Flux can take over, using
+# the chart and values from each HelmRelease. Safe to re-run.
 
 set -euo pipefail
 
@@ -27,13 +16,13 @@ die() {
 # Install or upgrade the HelmRelease in k8s/apps/<namespace>/<app>/<dir>
 install() {
   local dir=$root/k8s/apps/$1 ns=${1%%/*}
-  local hr=$dir/helmrelease.yaml oci=$dir/ocirepository.yaml
+  local hr=$dir/helmrelease.yaml
   local name url tag values
 
   name=$(yq '.spec.releaseName // .metadata.name' "$hr")
-  url=$(yq '.spec.url' "$oci")
-  tag=$(yq '.spec.ref.tag' "$oci")
-  [[ $tag != null ]] || die "$1: the OCIRepository has no ref.tag"
+  url=$(yq '.spec.chart.spec.url' "$hr")
+  tag=$(yq '.spec.chart.spec.ref.tag' "$hr")
+  [[ $tag != null ]] || die "$1: the HelmRelease chart has no ref.tag"
 
   # Flux fills these in from the cluster, which helm can't do
   [[ $(yq '.spec | has("valuesFrom")' "$hr") == false ]] ||
