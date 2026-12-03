@@ -4,16 +4,18 @@ locals {
   breakglass = "ether8"
 
   ethernet = {
-    ether1       = { comment = "wan", poe_out = "off", disabled = false }
-    ether2       = { comment = "trunk - cap ax", poe_out = "auto-on", disabled = false }
-    ether3       = { comment = "spare", poe_out = "off", disabled = true }
-    ether4       = { comment = "spare", poe_out = "off", disabled = true }
-    ether5       = { comment = "spare", poe_out = "off", disabled = true }
-    ether6       = { comment = "spare", poe_out = "off", disabled = true }
-    ether7       = { comment = "spare", poe_out = "off", disabled = true }
-    ether8       = { comment = "breakglass", poe_out = "off", disabled = false }
-    sfp-sfpplus1 = { comment = "trunk - crs310", poe_out = null, disabled = false }
+    ether1       = { comment = "wan", poe_out = "off", vlan = null, disabled = false }
+    ether2       = { comment = "trunk - cap ax", poe_out = "auto-on", vlan = null, disabled = false }
+    ether3       = { comment = "zigbee", poe_out = "auto-on", vlan = 20, disabled = false }
+    ether4       = { comment = "spare", poe_out = "off", vlan = null, disabled = true }
+    ether5       = { comment = "spare", poe_out = "off", vlan = null, disabled = true }
+    ether6       = { comment = "spare", poe_out = "off", vlan = null, disabled = true }
+    ether7       = { comment = "spare", poe_out = "off", vlan = null, disabled = true }
+    ether8       = { comment = "breakglass", poe_out = "off", vlan = null, disabled = false }
+    sfp-sfpplus1 = { comment = "trunk - crs310", poe_out = null, vlan = null, disabled = false }
   }
+
+  access_ports = { for name, port in local.ethernet : name => port if port.vlan != null }
 
   vlans = {
     trusted   = { id = 10, trunks = ["ether2", "sfp-sfpplus1"] }
@@ -58,6 +60,16 @@ resource "routeros_interface_bridge_port" "trunk" {
   interface = each.key
 }
 
+resource "routeros_interface_bridge_port" "access" {
+  for_each = local.access_ports
+
+  bridge            = routeros_interface_bridge.this.name
+  interface         = routeros_interface_ethernet.this[each.key].name
+  pvid              = each.value.vlan
+  frame_types       = "admit-only-untagged-and-priority-tagged"
+  ingress_filtering = true
+}
+
 resource "routeros_interface_vlan" "this" {
   for_each = local.vlans
 
@@ -77,6 +89,10 @@ resource "routeros_interface_bridge_vlan" "this" {
     [routeros_interface_bridge.this.name],
     [for trunk in each.value.trunks : routeros_interface_bridge_port.trunk[trunk].interface],
   )
+  untagged = [
+    for port in routeros_interface_bridge_port.access : port.interface
+    if port.pvid == each.value.id
+  ]
 }
 
 resource "routeros_interface_list" "this" {
