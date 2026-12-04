@@ -11,7 +11,7 @@ spec:
     spec:
       url: oci://ghcr.io/stacklok/toolhive/toolhive-operator-crds
       ref:
-        tag: 0.65.0
+        tag: 0.76.0
   install:
     crds: CreateReplace
     remediation:
