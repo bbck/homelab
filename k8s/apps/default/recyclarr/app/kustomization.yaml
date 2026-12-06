@@ -5,10 +5,12 @@ kind: Kustomization
 resources:
   - ./externalsecret.yaml
   - ./helmrelease.yaml
+  - ./password.yaml
 configMapGenerator:
   - name: recyclarr
     namespace: default
     files:
       - config/recyclarr.yml
+      - config/settings.yml
 generatorOptions:
   disableNameSuffixHash: true

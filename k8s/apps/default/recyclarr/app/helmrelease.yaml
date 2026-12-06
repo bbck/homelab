@@ -34,31 +34,79 @@ spec:
           type: RuntimeDefault
     controllers:
       recyclarr:
-        type: cronjob
-        cronjob:
-          schedule: "@daily"
+        strategy: Recreate
         containers:
           recyclarr:
             image:
               repository: ghcr.io/recyclarr/recyclarr
-              tag: "8.8.1@sha256:3e9c41b9ec29bbf65fe846864058730d321a21f7695d8c0d9437b73e34d50ad9"
+              tag: "9.0.0@sha256:4973d11b18b5ef09fb226f4161eecb16434ff7e6b43c56d50fceb52fb22c66c7"
               pullPolicy: IfNotPresent
-            args: ["sync", "--log", "debug"]
             env:
               TZ: America/Los_Angeles
+              RECYCLARR_CONFIG_DIR: /etc/recyclarr
+              RECYCLARR_DATA_DIR: /config
+              RECYCLARR_STATE_DIR: /config/state
             envFrom:
               - secretRef:
                   name: recyclarr
+              - secretRef:
+                  name: recyclarr-api-key
+            probes:
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /livez
+                    port: &management 7983
+                  periodSeconds: 10
+                  failureThreshold: 60
+              liveness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /livez
+                    port: *management
+                  periodSeconds: 30
+                  timeoutSeconds: 5
+                  failureThreshold: 3
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /readyz
+                    port: *management
+                  periodSeconds: 30
+                  timeoutSeconds: 5
+                  failureThreshold: 3
             resources:
               limits:
-                memory: 128Mi
+                memory: 512Mi
               requests:
                 cpu: 10m
-                memory: 32Mi
+                memory: 256Mi
             securityContext:
               allowPrivilegeEscalation: false
               capabilities:
                 drop: ["ALL"]
+    service:
+      app:
+        controller: recyclarr
+        ports:
+          metrics:
+            port: *management
+            protocol: HTTP
+    serviceMonitor:
+      app:
+        serviceName: recyclarr
+        endpoints:
+          - port: metrics
+            scheme: http
+            path: /metrics
+            interval: 1m
+            scrapeTimeout: 10s
     persistence:
       config:
         existingClaim: recyclarr
@@ -66,6 +114,5 @@ spec:
         type: configMap
         name: recyclarr
         globalMounts:
-          - path: /config/recyclarr.yml
-            subPath: recyclarr.yml
+          - path: /etc/recyclarr
             readOnly: true
