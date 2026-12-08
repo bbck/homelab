@@ -40,7 +40,7 @@ spec:
     - {inputName: DS_PROMETHEUS, datasourceName: Prometheus}
   grafanaCom:
     id: 15761
-    revision: 21
+    revision: 22
 ---
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/grafana.integreatly.org/grafanadashboard_v1beta1.json
 apiVersion: grafana.integreatly.org/v1beta1
