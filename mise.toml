@@ -15,7 +15,7 @@ yq = "4.54.3"
 "github:postfinance/topf" = "0.6.2"
 "github:turing-machines/tpi" = "1.0.7"
 "npm:cf" = "1.0.0"
-"pipx:esphome" = "2026.11.2"
+"pipx:esphome" = "2026.11.3"
 
 [env]
 _.path = ["{{ config_root }}/talos/bin"]
