@@ -4,7 +4,7 @@ min_version = "2025.1.0"
 
 [tools]
 helm = "4.3.2"
-node = "24.24.0"
+node = "26.15.0"
 opentofu = "1.13.11"
 talosctl = "1.14.7"
 uv = "0.13.13"
