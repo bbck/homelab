@@ -39,7 +39,7 @@ spec:
           app:
             image:
               repository: ghcr.io/tailscale/tsidp
-              tag: v0.0.21@sha256:cf03611ba9e642a0e6cd7cd92954ecd314731a06756a763be5f0148a92d9f306
+              tag: v0.0.23@sha256:04c835d541f50e229297ffb56f67fce8d8add6b25f7d6b6a368436294964debe
             env:
               # Required while tsidp is < v1.0.0
               TAILSCALE_USE_WIP_CODE: "1"
