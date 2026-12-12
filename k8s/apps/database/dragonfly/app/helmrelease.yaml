@@ -12,7 +12,7 @@ spec:
     spec:
       url: oci://ghcr.io/dragonflydb/dragonfly-operator/helm/dragonfly-operator
       ref:
-        tag: v1.8.0
+        tag: v1.9.0
   install:
     crds: CreateReplace
     remediation:
