@@ -5,19 +5,17 @@ resource "cloudflare_workers_script" "lookitupongoogle" {
 }
 
 resource "cloudflare_workers_custom_domain" "lookitupongoogle_root" {
-  account_id  = local.account_id
-  environment = "production"
-  hostname    = "lookitupongoogle.com"
-  service     = cloudflare_workers_script.lookitupongoogle.script_name
-  zone_id     = cloudflare_zone.this["lookitupongoogle.com"].id
+  account_id = local.account_id
+  hostname   = "lookitupongoogle.com"
+  service    = cloudflare_workers_script.lookitupongoogle.script_name
+  zone_id    = cloudflare_zone.this["lookitupongoogle.com"].id
 }
 
 resource "cloudflare_workers_custom_domain" "lookitupongoogle_www" {
-  account_id  = local.account_id
-  environment = "production"
-  hostname    = "www.lookitupongoogle.com"
-  service     = cloudflare_workers_script.lookitupongoogle.script_name
-  zone_id     = cloudflare_zone.this["lookitupongoogle.com"].id
+  account_id = local.account_id
+  hostname   = "www.lookitupongoogle.com"
+  service    = cloudflare_workers_script.lookitupongoogle.script_name
+  zone_id    = cloudflare_zone.this["lookitupongoogle.com"].id
 }
 
 resource "cloudflare_workers_script" "mta_sts" {
@@ -31,11 +29,10 @@ resource "cloudflare_workers_script" "mta_sts" {
 resource "cloudflare_workers_custom_domain" "mta_sts" {
   for_each = local.enable_email
 
-  account_id  = local.account_id
-  environment = "production"
-  hostname    = "mta-sts.${each.key}"
-  service     = cloudflare_workers_script.mta_sts[each.key].script_name
-  zone_id     = cloudflare_zone.this[each.key].id
+  account_id = local.account_id
+  hostname   = "mta-sts.${each.key}"
+  service    = cloudflare_workers_script.mta_sts[each.key].script_name
+  zone_id    = cloudflare_zone.this[each.key].id
 }
 
 resource "cloudflare_workers_route" "mta_sts" {
