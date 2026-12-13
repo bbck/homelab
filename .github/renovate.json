@@ -195,6 +195,18 @@
       "depNameTemplate": "siderolabs/talos",
       "versioningTemplate": "semver",
       "autoReplaceStringTemplate": "raw.githubusercontent.com/siderolabs/talos/{{{newValue}}}/website/content/v{{{newMajor}}}.{{{newMinor}}}/schemas/config.schema.json"
+    },
+    {
+      "customType": "regex",
+      "description": "Recyclarr config schema follows the container version",
+      "managerFilePatterns": [
+        "/k8s/apps/default/recyclarr/.+\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "raw\\.githubusercontent\\.com/recyclarr/recyclarr/refs/tags/v(?<currentValue>\\d+\\.\\d+\\.\\d+)/schemas/"
+      ],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "ghcr.io/recyclarr/recyclarr"
     }
   ]
 }
