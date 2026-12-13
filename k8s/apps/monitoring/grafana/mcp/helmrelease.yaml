@@ -50,6 +50,7 @@ spec:
               - --healthz-address=:8080
               - --allowed-hosts=mcp-grafana.monitoring.svc.cluster.local,mcp-grafana.monitoring.svc.cluster.local:8000
               - --disable-write
+              - --usage-stats=disabled
             env:
               GRAFANA_URL: http://grafana-service.monitoring.svc.cluster.local:3000
               GRAFANA_ORG_ID: "1"
