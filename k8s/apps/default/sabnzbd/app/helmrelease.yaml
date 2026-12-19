@@ -52,6 +52,7 @@ spec:
             env:
               SABNZBD__HOST_WHITELIST_ENTRIES: >-
                 sabnzbd, sabnzbd.default, sabnzbd.default.svc, sabnzbd.default.svc.cluster, sabnzbd.default.svc.cluster.local, sabnzbd.bbck.dev
+              SABNZBD__VERIFY_XFF_HEADER: "1"
             resources:
               limits:
                 memory: 4Gi
