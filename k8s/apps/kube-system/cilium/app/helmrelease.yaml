@@ -12,7 +12,7 @@ spec:
     spec:
       url: oci://quay.io/cilium/charts/cilium
       ref:
-        tag: 1.20.5
+        tag: 1.20.6
   install:
     crds: CreateReplace
     remediation:
