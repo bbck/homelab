@@ -27,6 +27,9 @@ spec:
       name: kopiur-r2
       namespace: kopiur-system
       key: KOPIA_PASSWORD
+  parameters:
+    epoch:
+      minDuration: 6h
   maintenance:
     mover:
       cache:
