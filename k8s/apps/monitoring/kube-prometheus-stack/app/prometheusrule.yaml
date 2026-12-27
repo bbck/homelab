@@ -29,3 +29,17 @@ spec:
           for: 1m
           labels:
             severity: critical
+    - name: nfs.rules
+      rules:
+        - alert: NfsServerDown
+          annotations:
+            description:
+              node-exporter on cm3588 is up but reports no running NFS server threads, so clients
+              can't reach the media share.
+            summary: NFS server is down.
+          expr: |
+            up{job="node-exporter", node="cm3588"} == 1
+            unless on (node) node_nfsd_server_threads > 0
+          for: 5m
+          labels:
+            severity: critical

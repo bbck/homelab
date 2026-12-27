@@ -1,0 +1,32 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/siderolabs/talos/v1.15.0/website/content/v1.15/schemas/config.schema.json
+# The fsid=0 export is the NFSv4 root, which clients mount paths relative to.
+# "mountpoint" makes the server wait for ZFS instead of exporting an empty
+# directory. Don't use "crossmnt": it crashes rpc.mountd, as Talos has no /etc/mtab.
+apiVersion: v1alpha1
+kind: EtcFileConfig
+name: exports
+mode: 0o644
+contents: |
+  /var/mnt/nas 192.168.40.0/24(sec=sys,ro,fsid=0,no_subtree_check,mountpoint)
+  /var/mnt/nas/media 192.168.40.0/24(sec=sys,rw,no_subtree_check,mountpoint)
+---
+# NFSv4 only. Don't also set vers2=n: rpc.mountd would stop listening, and the
+# extension waits for it before starting the server.
+apiVersion: v1alpha1
+kind: EtcFileConfig
+name: nfs.conf
+mode: 0o644
+contents: |
+  [nfsd]
+  threads=8
+  vers3=n
+---
+# Required by the nfs-server extension
+apiVersion: v1alpha1
+kind: EtcFileConfig
+name: netconfig
+mode: 0o644
+contents: |
+  udp        tpi_clts      v     inet     udp     -       -
+  tcp        tpi_cots_ord  v     inet     tcp     -       -
