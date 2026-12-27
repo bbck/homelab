@@ -13,7 +13,10 @@ customization:
     - isolcpus=domain,managed_irq,6
   systemExtensions:
     officialExtensions:
-      # nfsd kernel module for the NFS server
+      # NFS server, configured in node/cm3588/05-nfs-server.yaml. It needs the
+      # nfsd kernel module, and rpcbind from nfs-utils.
+      - siderolabs/nfs-server
+      - siderolabs/nfs-utils
       - siderolabs/nfsd
       # RTL8125B NIC firmware
       - siderolabs/realtek-firmware

@@ -6,5 +6,4 @@ namespace: storage
 components:
   - ../../components/common
 resources:
-  - ./nfs-server/ks.yaml
   - ./rook-ceph/ks.yaml
