@@ -31,6 +31,7 @@ spec:
     serviceMonitor:
       enabled: true
     spegel:
-      # Talos reads registry mirror config from here, and keeps unpacked layers
-      # for Spegel via talos/all/06-spegel.yaml
+      # Talos adds the registry mirror and keeps unpacked layers for Spegel, see
+      # talos/all/06-spegel.yaml.tpl
+      containerdMirrorAdd: false
       containerdRegistryConfigPath: /etc/cri/conf.d/hosts

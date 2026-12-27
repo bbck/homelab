@@ -1,6 +1,6 @@
 ---
-# yaml-language-server: $schema=https://raw.githubusercontent.com/siderolabs/talos/v1.14.8/website/content/v1.14/schemas/config.schema.json
-{{- with get .Node.Data "iotVlan" }}
+# yaml-language-server: $schema=https://raw.githubusercontent.com/siderolabs/talos/v1.15.0/website/content/v1.15/schemas/config.schema.json
+{{- with get "iotVlan" .Node.Data }}
 apiVersion: v1alpha1
 kind: VLANConfig
 name: {{ $.Node.Data.link }}.{{ . }}

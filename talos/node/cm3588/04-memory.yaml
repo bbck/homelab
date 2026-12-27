@@ -1,0 +1,8 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/siderolabs/talos/v1.15.0/website/content/v1.15/schemas/config.schema.json
+# Keep pods out of the memory the ZFS ARC uses (zfs_arc_max in 02-nas.yaml),
+# plus 1GiB for the system
+apiVersion: v1alpha1
+kind: WorkloadResourceConfig
+reserved:
+  memory: 17GiB
