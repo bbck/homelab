@@ -25,7 +25,7 @@ spec:
     runner:
       image:
         repository: ghcr.io/home-operations/opentofu-runner
-        tag: 0.17.0@sha256:b9712842c8bbe7f6e35ad4fda41633673c1a3e4085e8be434a03e07e8078678e
+        tag: 0.17.0@sha256:fc07ffa5b78cf031069623d4796254d205cc6de37098ea885377a1002057af5b
       grpc:
         maxMessageSize: 128
     awsPackage:
