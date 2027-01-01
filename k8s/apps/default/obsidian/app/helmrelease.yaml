@@ -105,7 +105,7 @@ spec:
           mcp:
             image:
               repository: ghcr.io/bbck/mcpvault
-              tag: 0.20.0@sha256:98d643f2fc11bc3ec368bbe2c65cde3bb1a5ef76203247e835a19a61263ad556
+              tag: 0.21.0@sha256:ed1e504f9300cff8c4a7e16d3727c54f255822e044866d28aca0acfe528862d7
             args:
               - --host
               - 0.0.0.0
