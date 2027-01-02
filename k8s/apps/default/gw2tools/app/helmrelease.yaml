@@ -36,7 +36,7 @@ spec:
           app:
             image:
               repository: ghcr.io/bbck/gw2tools
-              tag: rolling@sha256:871c8b9c83a69035572b5de930fdc1f40f09097fed59b8a8aab7788ad6669155
+              tag: rolling@sha256:c3c4ad450ff415e172e40511baea1b95b7c4c2c99c9d860e7f48f05ad75fa993
             envFrom:
               - secretRef:
                   name: gw2tools
